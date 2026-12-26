@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FareLog | Your Commuting Companion</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR / NAVIGATION -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">F</span>
+            <div>
+                <b>FareLog</b>
+                <small>YOUR COMMUTING COMPANION</small>
+            </div>
+        </div>
+
+        <p class="nav-label">MENU</p>
+
+        <button class="nav-link active" data-page="dashboard">
+            ⌂ <span>Dashboard</span>
+        </button>
+
+        <button class="nav-link" data-page="calculator">
+            ▣ <span>Fare Calculator</span>
+        </button>
+
+        <button class="nav-link" data-page="routes">
+            ⌖ <span>Find Transportation</span>
+        </button>
+
+        <button class="nav-link" data-page="expenses">
+            ▤ <span>Expense Tracker</span>
+        </button>
+
+        <button class="nav-link" data-page="history">
+            ◷ <span>Travel History</span>
+        </button>
+
+        <button class="nav-link" data-page="alerts">
+            ♧ <span>Commuter Alerts</span>
+        </button>
+
+        <div class="sidebar-note">
+            <b>Travel smarter.</b>
+            <p>
+                Know your fare, plan your route,
+                and track your expenses.
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <span class="eyebrow">
+                    YOUR EVERYDAY COMMUTING COMPANION
+                </span>
+
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="today" id="today"></div>
+
+        </header>
+
+
+        <!-- 1. DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome">
+
+                <div>
+                    <span class="eyebrow light">
+                        WELCOME TO FARELOG
+                    </span>
+
+                    <h2>Make every ride<br>count.</h2>
+
+                    <p>
+                        Plan your trips and keep track of your
+                        transportation expenses in one place.
+                    </p>
+
+                    <button class="primary-btn" data-go="calculator">
+                        Calculate a fare →
+                    </button>
+                </div>
+
+                <div class="welcome-art">
+                    ↗
+                    <div class="route-line"></div>
+                    <span>YOUR NEXT<br>DESTINATION</span>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">AT A GLANCE</span>
+                    <h2>Your commuting overview</h2>
+                </div>
+            </div>
+
+
+            <!-- DASHBOARD STATISTICS -->
+            <div class="stats">
+
+                <article class="stat-card">
+                    <span class="stat-icon">₱</span>
+                    <p>Total actual expenses</p>
+                    <h3 id="dashActual">₱0.00</h3>
+                    <small>Recorded transportation costs</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">↗</span>
+                    <p>Total estimated fares</p>
+                    <h3 id="dashEstimated">₱0.00</h3>
+                    <small>Based on saved trips</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">▣</span>
+                    <p>Recorded trips</p>
+                    <h3 id="dashTrips">0</h3>
+                    <small>Your saved travel records</small>
+                </article>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="content-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">GET STARTED</span>
+                            <h3>What would you like to do?</h3>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button data-go="calculator">
+                            <b>＋</b>
+                            <span>
+                                <strong>Calculate a fare</strong>
+                                <small>Estimate your next ride</small>
+                            </span>
+                            →
+                        </button>
+
+                        <button data-go="routes">
+                            <b>⌖</b>
+                            <span>
+                                <strong>Find transportation</strong>
+                                <small>Explore available routes</small>
+                            </span>
+                            →
+                        </button>
+
+                        <button data-go="history">
+                            <b>◷</b>
+                            <span>
+                                <strong>View travel history</strong>
+                                <small>Review your previous trips</small>
+                            </span>
+                            →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <article class="panel tip-panel">
+
+                    <span class="eyebrow">COMMUTER TIP</span>
+
+                    <h3>A little planning goes a long way.</h3>
+
+                    <p>
+                        Check your estimated fare before traveling
+                        and record your actual payment to understand
+                        your daily transportation expenses.
+                    </p>
+
+                    <span class="tip-mark">F.</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- 2. FARE CALCULATOR -->
+        <section class="page" id="calculator">
+
+            <div class="page-intro">
+
+                <span class="eyebrow">PLAN YOUR RIDE</span>
+
+                <h2>Fare Calculator</h2>
+
+                <p>
+                    Enter your trip details to get an estimated
+                    transportation fare.
+                </p>
+
+            </div>
+
+
+            <div class="panel form-panel">
+
+                <form id="fareForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            Starting point
+                            <input
+                                id="origin"
+                                required
+                                placeholder="e.g. Town Proper">
+                        </label>
+
+
+                        <label>
+                            Destination
+                            <input
+                                id="destination"
+                                required
+                                placeholder="e.g. City Center">
+                        </label>
+
+
+                        <label>
+                            Distance (kilometers)
+                            <input
+                                id="distance"
+                                type="number"
+                                min="0.1"
+                                max="1000"
+                                step="0.1"
+                                required
+                                placeholder="e.g. 5">
+                        </label>
+
+
+                        <label>
+                            Transportation type
+
+                            <select id="vehicle">
+                                <option>Jeepney</option>
+                                <option>Bus</option>
+                                <option>Tricycle</option>
+                            </select>
+
+                        </label>
+
+
+                        <label class="full">
+                            Passenger classification
+
+                            <select id="passenger">
+                                <option>Regular</option>
+                                <option>Student</option>
+                                <option>Senior Citizen</option>
+                                <option>PWD</option>
+                            </select>
+
+                        </label>
+
+                    </div>
+
+
+                    <button class="primary-btn" type="submit">
+                        Calculate estimated fare →
+                    </button>
+
+                </form>
+
+
+                <!-- CALCULATED FARE RESULT -->
+                <div id="fareResult" class="result-box hidden"></div>
+
+            </div>
+
+
+            <p class="notice">
+                Note: Fare amounts are sample values for demonstration.
+                Actual fares and discounts must be verified against
+                current official fare rules.
+            </p>
+
+        </section>
+
+
+        <!-- 3. FIND TRANSPORTATION -->
+        <section class="page" id="routes">
+
+            <div class="page-intro">
+
+                <span class="eyebrow">GET THERE WITH EASE</span>
+
+                <h2>Find Transportation</h2>
+
+                <p>
+                    Search the sample route directory for
+                    transportation suggestions.
+                </p>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="form-grid route-search">
+
+                    <label>
+                        Starting point
+                        <input
+                            id="routeOrigin"
+                            placeholder="e.g. Town Proper">
+                    </label>
+
+
+                    <label>
+                        Destination
+                        <input
+                            id="routeDestination"
+                            placeholder="e.g. City Center">
+                    </label>
+
+                </div>
+
+
+                <button class="primary-btn" id="routeSearch">
+                    Find routes →
+                </button>
+
+
+                <!-- ROUTE SEARCH RESULTS -->
+                <div id="routeResults" class="route-results">
+
+                    <p class="muted">
+                        Enter your starting point and destination
+                        to search.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <p class="notice">
+                The route directory is a sample database.
+                It does not provide live GPS, traffic,
+                or complete local route coverage.
+            </p>
+
+        </section>
+
+
+        <!-- 4. EXPENSE TRACKER -->
+        <section class="page" id="expenses">
+
+            <div class="page-intro">
+
+                <span class="eyebrow">MANAGE YOUR MONEY</span>
+
+                <h2>Expense Tracker</h2>
+
+                <p>
+                    Review the estimated and actual fares
+                    from your saved trips.
+                </p>
+
+            </div>
+
+
+            <div class="stats">
+
+                <article class="stat-card">
+                    <span class="stat-icon">₱</span>
+                    <p>Actual expenses</p>
+                    <h3 id="expenseActual">₱0.00</h3>
+                </article>
+
+
+                <article class="stat-card">
+                    <span class="stat-icon">↗</span>
+                    <p>Estimated expenses</p>
+                    <h3 id="expenseEstimated">₱0.00</h3>
+                </article>
+
+
+                <article class="stat-card">
+                    <span class="stat-icon">▣</span>
+                    <p>Number of trips</p>
+                    <h3 id="expenseTrips">0</h3>
+                </article>
+
+            </div>
+
+
+            <article class="panel">
+
+                <div class="panel-heading">
+                    <h3>Expense comparison</h3>
+                </div>
+
+                <p id="expenseDifference" class="difference">
+                    Save a trip to see your expense comparison.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- 5. TRAVEL HISTORY -->
+        <section class="page" id="history">
+
+            <div class="page-intro">
+
+                <span class="eyebrow">YOUR PREVIOUS RIDES</span>
+
+                <h2>Travel History</h2>
+
+                <p>
+                    Review the trips you have calculated
+                    and saved.
+                </p>
+
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <div class="panel-heading">
+
+                    <h3>Saved trips</h3>
+
+                    <button class="secondary-btn" id="refreshHistory">
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Route</th>
+                                <th>Vehicle</th>
+                                <th>Distance</th>
+                                <th>Estimated</th>
+                                <th>Actual</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody id="historyBody">
+
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    No trips recorded yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 6. COMMUTER ALERTS -->
+        <section class="page" id="alerts">
+
+            <div class="page-intro">
+
+                <span class="eyebrow">STAY INFORMED</span>
+
+                <h2>Commuter Alerts</h2>
+
+                <p>
+                    Read helpful transportation reminders
+                    and announcements.
+                </p>
+
+            </div>
+
+
+            <!-- ALERTS FROM TEXT FILE -->
+            <div id="alertsList" class="alert-list"></div>
+
+
+            <p class="notice">
+                These are starter notices, not live government
+                advisories. Always verify fare changes and
+                service announcements with official sources.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            FareLog
+            <span>·</span>
+            A student-developed transportation assistance project
+        </footer>
+
+    </main>
+
+
+    <!-- CONNECT JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
